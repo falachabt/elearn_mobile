@@ -1,13 +1,9 @@
 name: Intelligent Streak Notifications
 
 on:
-  # Runs stratégiques: 7h, 12h, 18h UTC
-  # Correspondent approximativement à :
-  # - 7h UTC = 8h CET (Europe) / 2h EST (US East) / 15h JST (Japan)
-  # - 12h UTC = 13h CET (Europe) / 7h EST (US East) / 21h JST (Japan)
-  # - 18h UTC = 19h CET (Europe) / 13h EST (US East) / 3h+1 JST (Japan)
-  schedule:
-    - cron: '0 7,12,18 * * *'  # 3 fois par jour aux heures stratégiques
+  # Planification arretee le 5 decembre 2026 : la nouvelle app n'a plus de series, et ce
+  # workflow echouait depuis fevrier (cle anon dans SUPABASE_SERVICE_KEY, lecture de
+  # user_streaks refusee). Les rappels d'inactivite passent par pg_cron (elearn-supabase).
 
   # Possibilité de déclenchement manuel pour tests
   workflow_dispatch:

@@ -1,10 +1,11 @@
 name: Send Inactivity Reminders
 
 on:
-  schedule:
-    # Run at 19:00 Cameroon time (18:00 UTC) every day
-    - cron: '0 18 * * *'
-  workflow_dispatch:  # Allow manual triggering
+  # Planification arretee le 5 decembre 2026 : les rappels d'inactivite passent par
+  # public.inactivity_reminders_run (pg_cron, depot elearn-supabase). Ce workflow echouait
+  # depuis fevrier (cle anon dans SUPABASE_SERVICE_KEY, Node 21 trop ancien) et, repare,
+  # enverrait un push chaque soir a tous les inactifs sans limite. Ne pas le relancer.
+  workflow_dispatch:
 
 jobs:
   send-reminders:
